@@ -1,0 +1,55 @@
+# Publie le thème sur GitHub Pages à chaque push sur main.
+#
+# Le site publié contient :
+#   - ext.json    : description du plugin, lue par Standard Notes
+#   - theme.css   : le thème, chargé par l'application web et l'iframe de Milkdown
+#   - sn-typographie.zip : archive téléchargée par l'application de bureau
+#     (champ download_url de ext.json). Sa règle de sécurité (CSP) refuse les
+#     feuilles de style venant d'Internet ; elle décompresse l'archive et sert
+#     le thème en local. Le package.json de l'archive (sn.main) indique le
+#     fichier à charger.
+#
+# package.json est généré ici à partir de ext.json : la version n'est à
+# changer qu'à un seul endroit (ext.json).
+
+name: Publication sur GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publication:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Préparer le site et l'archive
+        run: |
+          mkdir -p _site
+          cp ext.json theme.css _site/
+          jq '{
+                name: .identifier,
+                version: .version,
+                description: .description,
+                sn: { main: "theme.css" }
+              }' ext.json > _site/package.json
+          (cd _site && zip -X sn-typographie.zip package.json theme.css)
+          ls -l _site
+
+      - uses: actions/upload-pages-artifact@v5
+      - id: deploiement
+        uses: actions/deploy-pages@v5

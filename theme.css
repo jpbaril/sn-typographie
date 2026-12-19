@@ -1,0 +1,129 @@
+/*
+ * Typographie — thème superposable pour Standard Notes
+ *
+ * 1. Éditeur Super : marges verticales entre paragraphes, titres, listes et
+ *    blocs (Super n'en a presque aucune par défaut). Inspiré de
+ *    alping/sn-super-typography (GitLab), converti en CSS simple.
+ * 2. Éditeur Milkdown : texte des boîtes Mermaid tronqué.
+ *
+ * Thème « layerable » : il s'ajoute au thème de couleurs choisi.
+ */
+
+:root {
+  /* Espacement vertical de base : réglage unique de tout le rythme de Super */
+  --typo-marge: 1em;
+}
+
+/* ===================== 1. Éditeur Super ===================== */
+
+/* Pouvoir faire défiler la dernière ligne vers le milieu de l'écran */
+@media screen and (min-width: 768px) {
+  .ContentEditable__root {
+    padding-bottom: 46vh !important;
+  }
+}
+
+/* Titres : espace au-dessus (sauf en tête de note), presque rien dessous,
+   pour qu'un titre reste collé au texte qu'il introduit */
+.ContentEditable__root .Lexical__h1:not(:first-child),
+.ContentEditable__root .Lexical__h2:not(:first-child),
+.ContentEditable__root .Lexical__h3:not(:first-child) {
+  margin-top: var(--typo-marge);
+}
+
+.ContentEditable__root .Lexical__h1,
+.ContentEditable__root .Lexical__h2,
+.ContentEditable__root .Lexical__h3 {
+  margin-bottom: 0.1em;
+}
+
+/* Paragraphes et listes : une marge de base sous chaque bloc */
+.ContentEditable__root .Lexical__paragraph,
+.ContentEditable__root .Lexical__ul,
+.ContentEditable__root .Lexical__ol1,
+.ContentEditable__root .Lexical__ol2,
+.ContentEditable__root .Lexical__ol3,
+.ContentEditable__root .Lexical__ol4,
+.ContentEditable__root .Lexical__ol5 {
+  margin-bottom: var(--typo-marge);
+}
+
+/* Petit écart entre les éléments d'une liste */
+.ContentEditable__root .Lexical__listItem:not(:last-child) {
+  margin-bottom: 0.2em;
+}
+
+/* Pas de marge en trop sous une liste imbriquée */
+.ContentEditable__root .Lexical__nestedListItem .Lexical__ul,
+.ContentEditable__root .Lexical__nestedListItem .Lexical__ol1,
+.ContentEditable__root .Lexical__nestedListItem .Lexical__ol2,
+.ContentEditable__root .Lexical__nestedListItem .Lexical__ol3,
+.ContentEditable__root .Lexical__nestedListItem .Lexical__ol4,
+.ContentEditable__root .Lexical__nestedListItem .Lexical__ol5 {
+  margin-bottom: 0;
+}
+
+/* Cases à cocher alignées sur le reste du texte */
+.ContentEditable__root .Lexical__listItemChecked,
+.ContentEditable__root .Lexical__listItemUnchecked {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Blocs (intégrations, citations, code, sections repliables) :
+   espace au-dessus et au-dessous */
+.ContentEditable__root .Lexical__embedBlock,
+.ContentEditable__root .Lexical__quote,
+.ContentEditable__root .Lexical__code,
+.ContentEditable__root .Collapsible__container {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.ContentEditable__root .Lexical__quote {
+  margin-left: 0;
+}
+
+.ContentEditable__root .Collapsible__container {
+  border-radius: 0;
+  padding-top: 3px;
+}
+
+.ContentEditable__root .Collapsible__container .Collapsible__title::before {
+  left: 10px;
+}
+
+.ContentEditable__root .Collapsible__container .Collapsible__title,
+.ContentEditable__root .Collapsible__container .Collapsible__content {
+  padding-left: 30px;
+}
+
+/* Blocs de code dans la police de code choisie dans Standard Notes */
+.ContentEditable__root .Lexical__code {
+  font-family: var(--sn-stylekit-code-font);
+}
+
+.ContentEditable__root .Lexical__textStrikethrough {
+  color: gray;
+}
+
+.ContentEditable__root mark {
+  background-color: rgba(249, 217, 99, 0.55);
+}
+
+/* ===================== 2. Éditeur Milkdown ===================== */
+
+/* Mermaid écrit chaque étiquette dans un <p> et calcule la taille des boîtes
+   avec ses propres styles. Les règles de paragraphe de l'éditeur
+   (Crepe : padding 4px 0 ; module : line-height 1.7) s'y appliquent aussi
+   et poussent le texte hors de sa boîte. On remet les valeurs de Mermaid. */
+.milkdown .preview svg foreignObject p {
+  line-height: 1.5 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Filet de sécurité : un texte qui dépasse encore déborde au lieu d'être coupé */
+.milkdown .preview svg foreignObject {
+  overflow: visible;
+}

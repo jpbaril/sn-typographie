@@ -1,0 +1,17 @@
+{
+  "identifier": "io.github.jpbaril.sn-typographie",
+  "name": "Typographie",
+  "content_type": "SN|Theme",
+  "area": "themes",
+  "version": "1.0.0",
+  "description": "Marges verticales pour l'éditeur Super et correction des diagrammes Mermaid dans Milkdown. Thème superposable.",
+  "url": "https://jpbaril.github.io/sn-typographie/theme.css",
+  "latest_url": "https://jpbaril.github.io/sn-typographie/ext.json",
+  "layerable": true,
+  "dock_icon": {
+    "type": "circle",
+    "background_color": "#086DD6",
+    "foreground_color": "#ffffff",
+    "border_color": "#086DD6"
+  }
+}
